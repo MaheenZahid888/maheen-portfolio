@@ -1,0 +1,47 @@
+/* Cursor, maze trail & animated heading */
+html,body,body *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M2 2L2 28L9 22L14 31L20 28L15 19L26 19Z' fill='%2306141c' stroke='%2338f3ff' stroke-width='2'/%3E%3Cpath d='M6 9V19H10M6 13H11V16H16' fill='none' stroke='%23b388ff' stroke-width='1.5'/%3E%3C/svg%3E") 2 2,auto}
+button,button *,a,.card,canvas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3H29V29H3V9H23V23H9V15H17' fill='none' stroke='%2338f3ff' stroke-width='2.5'/%3E%3Ccircle cx='17' cy='15' r='3' fill='%23b388ff'/%3E%3C/svg%3E") 16 16,pointer!important}
+input,textarea{cursor:text!important}
+h1.mz{font-family:'Chakra Petch',monospace;text-transform:uppercase;letter-spacing:.08em;color:transparent!important;text-shadow:none!important;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 3H15V12H6V21H24M21 0V15H12M0 12H3' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E") 0 0/24px 24px,linear-gradient(90deg,#38f3ff,#b388ff,#38f3ff) 0 0/200% 100%;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.5px #38f3ff;filter:drop-shadow(0 0 8px #38f3ff99);animation:mzrun 4s linear infinite}
+@keyframes mzrun{to{background-position:48px 24px,200% 0}}
+@media (prefers-reduced-motion:reduce){h1.mz{animation:none}}
+
+/* Hero section */
+#hero{max-width:540px;padding:28px 30px;background:linear-gradient(135deg,#040c1ee6,#0a0f2ab3);border:1px solid #38f3ff66;border-radius:4px 28px;box-shadow:0 0 40px #38f3ff26,inset 0 0 30px #b388ff1f;backdrop-filter:blur(6px);left:4vw}
+#hero h1.mz{font-size:clamp(46px,6vw,80px);line-height:1.05;margin:0;font-weight:700;-webkit-text-stroke:0;letter-spacing:.04em;word-spacing:100vw;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 3H15V12H6V21H24M21 0V15H12' fill='none' stroke='%23041022' stroke-opacity='.45' stroke-width='1.5'/%3E%3C/svg%3E") 0 0/24px 24px,linear-gradient(90deg,#ffffff,#38f3ff,#d0b4ff,#ffffff) 0 0/200% 100%;
+ -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 14px #38f3ffaa)}
+#hero p{margin:16px 0 20px;line-height:1.6;color:#dcecf5;text-shadow:none}
+#hero p b{display:block;color:#38f3ff;margin-bottom:8px}
+@media(max-width:760px) and (min-height:501px){
+ #hero{left:10px;right:10px;max-width:none;padding:14px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #hero h1.mz,#hero p{grid-column:1/-1}
+ #hero h1.mz{font-size:clamp(28px,9vw,40px);word-spacing:normal;text-align:center}
+ #hero p{display:block;margin:0;text-align:center;font-size:13px;line-height:1.4}
+ #hero p b{margin:0;font-size:12px}#hero p span{display:none}
+ #hero button{margin:0;padding:9px 4px;font-size:12px}
+}
+@media(max-height:500px){#hero{padding:12px 16px}#hero h1.mz{font-size:34px;word-spacing:normal}}
+
+/* Overrides, skill bars & mobile burger menu */
+#hero,#hero:is(*){background:none;border:0;box-shadow:none;backdrop-filter:none}
+#hero h1.mz{filter:drop-shadow(0 2px 3px #000) drop-shadow(0 0 14px #38f3ffaa)}
+#hero p{text-shadow:0 1px 3px #000,0 0 10px #000}
+.st{display:inline-block;margin:4px 0;padding:3px 12px;border-radius:20px;font-size:13px;border:1px solid #4dffa6;color:#4dffa6}
+.st.pend{border-color:#ffc857;color:#ffc857}
+#panel .li:has(i){display:block;position:relative;margin:8px 0;padding:7px 10px 16px}
+#panel .li:has(i):after{content:'';position:absolute;left:10px;right:10px;bottom:5px;height:6px;border-radius:6px;background:#ffffff22}
+#panel .li i{left:10px;bottom:5px;height:6px;border-radius:6px;width:calc((100% - 20px)*var(--n));z-index:1}
+#burger{display:none}
+@media(max-width:760px),(max-height:500px){
+ #burger{display:block;margin-left:auto;margin-right:8px;font-size:22px;line-height:1;padding:6px 12px}
+ header nav{display:none!important}
+ header.menu nav{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;position:absolute;top:100%;left:10px;right:10px;padding:12px;background:#060b1ff5;border:1px solid #38f3ff;z-index:30;overflow:visible;max-width:none}
+ header.menu nav button{font-size:14px;padding:11px}
+}
+
+/* Panel links */
+#panel a{color:#8fdcff;overflow-wrap:anywhere}
+#panel a.gh{display:inline-block;padding:8px 14px;border:1px solid #b388ff;border-radius:8px;background:#b388ff26;color:#fff;text-decoration:none}
